@@ -1,5 +1,5 @@
 //!
-//! The tower-cache-fred middleware is intended to be a route-layer middleware that can cache
+//! The axum-cache-fred middleware is intended to be a route-layer middleware that can cache
 //! responses for specific routes such as in a RESTful API.
 //!
 //! This should not be used to cache routes which require a user-scope or data associated with a
@@ -70,8 +70,8 @@ where
             if response.status().is_success() {
                 // cache it!
                 //
-                // The response be consumed from the [Response] which means this code must retrieve the
-                // body and _then_ recreated the [Response] in order to return something sensible to
+                // The response will be consumed from the [Response] which means this code must retrieve the
+                // body and _then_ re-create the [Response] in order to return something sensible to
                 // the caller
                 let mut modified = axum::response::Response::builder().status(response.status());
                 if let Some(headers) = modified.headers_mut() {
@@ -184,7 +184,7 @@ mod tests {
             *(self
                 .miss
                 .lock()
-                .expect("Failed to unlcok the `miss` counter"))
+                .expect("Failed to lock the `miss` counter mutex"))
         }
     }
 
